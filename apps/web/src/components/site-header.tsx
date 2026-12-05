@@ -10,6 +10,8 @@ import { ChevronDownIcon, RocketIcon } from "./icons";
 
 type AuthMode = "signin" | "signup";
 const OPEN_AUTH = "dataimplus:open-auth";
+// Set just before logging in, so the page can send the person on afterwards (survives Google's redirect).
+const JUST_LOGGED_IN = "dataimplus-just-logged-in";
 
 // Lets other components (e.g. the hero's "Create account" button) open the sign-in dialog.
 export function openAuth(mode: AuthMode) {
@@ -34,6 +36,18 @@ export function SiteHeader() {
     api.me().then(setMe).catch(() => setMe(null));
   }, [sessionLoading, user?.id]);
   const balance = user ? me?.wallet.balance ?? 0 : 0;
+
+  // Right after logging in: admins go to the admin panel; customers go to their profile,
+  // unless they were in the middle of something (checkout, a product page) where they stay.
+  useEffect(() => {
+    if (!user || !me?.signedIn || !sessionStorage.getItem(JUST_LOGGED_IN)) return;
+    sessionStorage.removeItem(JUST_LOGGED_IN);
+    if (me.isAdmin) {
+      if (pathname !== "/admin") window.location.href = "/admin";
+    } else if (pathname === "/" || pathname === "/dashboard-user") {
+      window.location.href = "/profile";
+    }
+  }, [user, me, pathname]);
   const showAdmin = Boolean((user && me?.isAdmin) || hasAdminKey);
 
   useEffect(() => {
@@ -58,10 +72,13 @@ export function SiteHeader() {
   async function continueWithGoogle() {
     setBusy(true);
     setNotice("");
-    // On success the browser leaves for Google and comes back to the page it was on (e.g. checkout).
+    // On success the browser leaves for Google and comes back to the page it was on (e.g. checkout);
+    // the effect above then sends admins to /admin and customers to their profile.
     const here = `${window.location.pathname}${window.location.search}`;
-    const { error } = await signIn.social({ provider: "google", callbackURL: here === "/" ? "/dashboard-user" : here, errorCallbackURL: here });
+    sessionStorage.setItem(JUST_LOGGED_IN, "1");
+    const { error } = await signIn.social({ provider: "google", callbackURL: here, errorCallbackURL: here });
     if (error) {
+      sessionStorage.removeItem(JUST_LOGGED_IN);
       setBusy(false);
       setNotice(error.code === "PROVIDER_NOT_FOUND" ? "Google sign-in is not set up on the server yet." : error.message ?? "Could not start Google sign-in.");
     }
@@ -79,6 +96,7 @@ export function SiteHeader() {
       : await signIn.email({ email, password });
     setBusy(false);
     if (error) return setNotice(error.message ?? "Something went wrong. Please try again.");
+    sessionStorage.setItem(JUST_LOGGED_IN, "1");
     setAuthOpen(false);
   }
 
@@ -104,12 +122,12 @@ export function SiteHeader() {
           {showAdmin && <a className={pathname === "/admin" ? "nav-active" : undefined} href="/admin">Admin</a>}
         </nav>
         <div className="header-actions">
-          <a aria-label={`Wallet balance $${balance.toFixed(2)}`} className="main-wallet" href="/dashboard-user" onClick={(e) => { if (!user) { e.preventDefault(); show("signin"); } }} title={user ? "Wallet" : "Log in to use your wallet"}><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="14" rx="2.2"/><path d="M4 8V5.7A1.7 1.7 0 0 1 5.7 4h12.8M15 12h5.5v4H15a2 2 0 0 1 0-4Z"/><circle cx="15.8" cy="14" r=".5" fill="currentColor" stroke="none"/></svg><span className="main-wallet-balance">${balance.toFixed(2)}</span></a>
+          <a aria-label={`Wallet balance $${balance.toFixed(2)}`} className="main-wallet" href="/profile" onClick={(e) => { if (!user) { e.preventDefault(); show("signin"); } }} title={user ? "Wallet" : "Log in to use your wallet"}><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="14" rx="2.2"/><path d="M4 8V5.7A1.7 1.7 0 0 1 5.7 4h12.8M15 12h5.5v4H15a2 2 0 0 1 0-4Z"/><circle cx="15.8" cy="14" r=".5" fill="currentColor" stroke="none"/></svg><span className="main-wallet-balance">${balance.toFixed(2)}</span></a>
           <a aria-label="Shopping cart" className="main-cart" href="/products" title="Shopping cart"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 3.5h2.2l2.5 12.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4l2-7.4H6"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg></a>
           {user ? (
             <>
-              <a className="login-link header-user" href="/dashboard-user" title={user.email}><Avatar className="header-avatar" image={user.image} name={user.name || user.email} /><span>{user.name || user.email}</span></a>
-              <button className="button button-small" onClick={() => signOut()} type="button">Log out</button>
+              <a className="login-link header-user" href="/profile" title={`${user.email} · your profile`}><Avatar className="header-avatar" image={user.image} name={user.name || user.email} /><span className="header-user-name">{user.name || user.email}</span></a>
+              <button className="login-link auth-text-button header-logout" onClick={() => signOut().then(() => { if (["/profile", "/admin", "/dashboard-user"].includes(pathname ?? "")) window.location.href = "/"; })} type="button">Log out</button>
             </>
           ) : (
             <>

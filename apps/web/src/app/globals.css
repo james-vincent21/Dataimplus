@@ -690,4 +690,14 @@ a { color: inherit; text-decoration: none; }
 .pkg-stock { display: block; margin-top: 8px; color: #b42318; font-size: 13px; font-weight: 700; text-align: center; }
 .header-user { display: inline-flex; align-items: center; gap: 10px; text-transform: none; }
 .header-avatar { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border: 2px solid rgba(255, 255, 255, .35); border-radius: 50%; background: linear-gradient(135deg, #5944eb, #8b7bff); color: #fff; font-size: 13px; font-weight: 700; object-fit: cover; }
-.header-user span { max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+.header-user-name { max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+.header-logout { color: #c9c4ee; }
+
+/* Pages under the fixed header (profile, dashboard, admin) start below it. */
+.under-header { padding-top: 112px; }
+@media (max-width: 1050px) { .under-header { padding-top: 88px; } }
+@media (max-width: 760px) { .under-header { padding-top: 76px; } }
+
+/* Logged in: the photo alone on narrower screens; on phones it is the way to the profile. */
+@media (max-width: 1440px) { .header-user-name { display: none; } }
+@media (max-width: 560px) { .header-actions .header-user { display: inline-flex; } .header-logout { display: none; } }

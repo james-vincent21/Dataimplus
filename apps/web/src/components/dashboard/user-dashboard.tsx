@@ -8,11 +8,11 @@ type Account = { login: string | null; password: string | null; host: string; po
 const DEFAULT_HOST = "gw.dataimpulse.com";
 const DEFAULT_PORT = 823;
 
-type Loaded = { order: Order; traffic: Traffic | null; token: string };
+export type Loaded = { order: Order; traffic: Traffic | null; token: string };
 const statusLabel: Record<Order["status"], string> = { pending_payment: "Reserved · awaiting payment", paid: "Paid · activating", active: "Active", failed: "Needs attention", expired: "Expired", cancelled: "Cancelled" };
 
 // Fetch every order this browser placed; show the newest active one, else the newest.
-function useOrders() {
+export function useOrders() {
   const [orders, setOrders] = useState<Loaded[] | null>(null);
   const [error, setError] = useState("");
 
@@ -279,7 +279,7 @@ function money(n: number) {
   return `$${n.toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
 }
 
-function OrderHistory({ orders }: { orders: Loaded[] | null }) {
+export function OrderHistory({ orders }: { orders: Loaded[] | null }) {
   const [now, setNow] = useState(() => Date.now());
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState("");

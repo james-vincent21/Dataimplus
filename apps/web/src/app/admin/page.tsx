@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AdminPanel } from "@/components/admin/admin-panel";
+import { SiteHeader } from "@/components/site-header";
 import "./admin.css";
 
 export const metadata: Metadata = {
@@ -9,8 +10,13 @@ export const metadata: Metadata = {
 
 export default function AdminPage() {
   return (
-    <div className="ad-root">
-      <AdminPanel />
-    </div>
+    <>
+      <SiteHeader />
+      <div className="under-header">
+        <div className="ad-root">
+          <AdminPanel />
+        </div>
+      </div>
+    </>
   );
 }
