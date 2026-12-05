@@ -1,0 +1,116 @@
+/* ---------- /dashboard-user ---------- */
+.ud-root { min-height: 100vh; padding: clamp(12px, 2vw, 24px); background: #f4f4fa; color: #2b2b3a; color-scheme: light; }
+.ud-root button, .ud-root input, .ud-root select { font: inherit; }
+.ud-page { display: grid; gap: 28px; max-width: 1640px; margin: 0 auto; }
+.ud-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 28px; }
+
+.ud-card { padding: 32px; border: 1px solid #e4e4ee; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(20, 20, 50, .04); }
+.ud-pill { display: inline-block; padding: 8px 16px; border-radius: 999px; background: #e6e3fb; color: #5944eb; font-size: 15px; font-weight: 600; }
+.ud-cred-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-top: 20px; }
+.ud-eyebrow { margin: 0; color: #5944eb; font-size: 17px; font-weight: 600; }
+.ud-eyebrow-light { color: #a99cff; }
+.ud-title { margin: 6px 0 0; color: #23233a; font-size: clamp(22px, 1.8vw, 26px); font-weight: 600; letter-spacing: -.01em; }
+.ud-status { flex: none; padding: 8px 16px; border-radius: 999px; font-size: 16px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+.ud-status.is-pending { background: #fdf0c4; color: #8a6400; }
+.ud-status.is-active { background: #d8f5e4; color: #157a43; }
+
+.ud-fields { display: grid; gap: 14px; margin-top: 24px; }
+.ud-field { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-items: center; gap: 12px; }
+.ud-field-label { color: #3a3a4e; font-size: 17px; font-weight: 600; }
+.ud-copy { display: flex; align-items: stretch; min-width: 0; height: 60px; border: 1px solid #d9d9e4; border-radius: 6px; background: #fff; overflow: hidden; }
+.ud-copy-value { flex: 1; min-width: 0; display: flex; align-items: center; padding: 0 16px; overflow: hidden; color: #2b2b3a; font-size: 17px; text-overflow: ellipsis; white-space: nowrap; }
+.ud-copy.is-pending .ud-copy-value { color: #55556a; }
+.ud-copy-btn { display: grid; place-items: center; width: 58px; flex: none; border: 0; border-left: 1px solid #ececf3; background: transparent; color: #555; cursor: pointer; transition: background .15s ease, color .15s ease; }
+.ud-copy-btn:hover:not(:disabled) { background: #f4f3fe; color: #5944eb; }
+.ud-copy-btn:disabled { color: #b8b8c6; cursor: not-allowed; }
+.ud-copy-btn .icon { width: 20px; height: 20px; }
+.ud-copy-btn .is-copied { color: #1f9d55; }
+.ud-muted { margin: 14px 0 0; color: #6a6a7d; font-size: 16px; }
+.ud-muted code { padding: 2px 6px; border-radius: 4px; background: #f1f0f8; font-size: .9em; }
+
+.ud-usage { position: relative; display: flex; flex-direction: column; padding: 36px 32px 32px; overflow: hidden; border-radius: 12px; color: #fff;
+  background: radial-gradient(ellipse at 100% 0%, rgba(110, 80, 255, .35), transparent 55%), linear-gradient(135deg, #1b1250 0%, #2a1a78 100%); }
+.ud-usage-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.ud-usage-title { margin: 6px 0 0; font-size: 26px; font-weight: 600; }
+.ud-toggle { display: flex; gap: 4px; padding: 5px; border-radius: 8px; background: rgba(255, 255, 255, .08); }
+.ud-toggle button { min-width: 60px; height: 58px; border: 0; border-radius: 6px; background: transparent; color: #d9d4ff; font-size: 16px; font-weight: 700; cursor: pointer; transition: background .15s ease; }
+.ud-toggle button:hover { background: rgba(255, 255, 255, .08); }
+.ud-toggle button.is-on { background: #5944eb; color: #fff; }
+.ud-traffic { margin: 18px 0 0; font-size: clamp(44px, 4.4vw, 64px); font-weight: 500; letter-spacing: .02em; line-height: 1.1; }
+.ud-usage-sub { margin: 18px 0 0; color: #ddd8f7; font-size: 18px; }
+.ud-balance { display: flex; align-items: center; justify-content: space-between; margin: 24px 0 48px; padding: 18px 20px; border-radius: 6px; background: rgba(255, 255, 255, .08); font-size: 18px; font-weight: 500; }
+.ud-balance strong { font-weight: 700; }
+.ud-primary { align-self: flex-start; margin-top: auto; min-width: 0; padding: 18px 30px; border-radius: 6px; background: #5944eb; color: #fff; font-size: 19px; font-weight: 600; transition: background .15s ease, transform .15s ease; }
+.ud-primary:hover { background: #4a36d9; transform: translateY(-1px); }
+
+.ud-config { padding: 28px 28px 30px; }
+.ud-config-head { display: flex; align-items: center; justify-content: space-between; }
+.ud-config-title { margin: 0; color: #23233a; font-size: 26px; font-weight: 600; }
+.ud-views { display: flex; gap: 6px; }
+.ud-views button { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 6px; background: transparent; color: #444; cursor: pointer; }
+.ud-views button:hover { background: #f1f0f8; }
+.ud-views button.is-on { color: #5944eb; background: #efedfd; }
+.ud-views .icon { width: 22px; height: 22px; }
+
+.ud-radios { display: flex; flex-wrap: wrap; gap: 32px; margin: 26px 0 30px; }
+.ud-radios label { display: inline-flex; align-items: center; gap: 12px; color: #3a3a4e; font-size: 19px; cursor: pointer; }
+.ud-radios label.is-on { color: #5944eb; }
+.ud-radios input { width: 22px; height: 22px; margin: 0; accent-color: #5944eb; cursor: pointer; }
+
+.ud-label { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: #55556a; font-size: 18px; font-weight: 600; }
+.ud-input { width: 100%; height: 62px; padding: 0 20px; border: 1px solid #d9d9e4; border-radius: 6px; background: #fff; color: #2b2b3a; font-size: 18px; outline: none; transition: border-color .15s ease, box-shadow .15s ease; }
+.ud-input::placeholder { color: #9a9aab; }
+.ud-input:focus { border-color: #5944eb; box-shadow: 0 0 0 3px rgba(89, 68, 235, .15); }
+input.ud-input { background: #f8f8fb; }
+input.ud-input:focus { background: #fff; }
+.ud-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 32px; }
+.ud-check { display: inline-flex; align-items: center; gap: 12px; height: 62px; color: #3a3a4e; font-size: 19px; cursor: pointer; }
+.ud-check input { width: 22px; height: 22px; margin: 0; accent-color: #5944eb; cursor: pointer; }
+
+.ud-hint { position: relative; display: inline-grid; color: #4a4a5e; cursor: help; outline: none; }
+.ud-hint .icon { width: 18px; height: 18px; }
+.ud-hint [role="tooltip"] { position: absolute; z-index: 5; left: 50%; bottom: calc(100% + 8px); width: 240px; padding: 10px 12px; border-radius: 6px; background: #23233a; color: #fff; font-size: 13px; font-weight: 400; line-height: 1.45; opacity: 0; pointer-events: none; transform: translate(-50%, 4px); transition: opacity .15s ease, transform .15s ease; }
+.ud-hint:hover [role="tooltip"], .ud-hint:focus [role="tooltip"] { opacity: 1; transform: translate(-50%, 0); }
+
+.ud-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 16px; margin-top: 36px; }
+.ud-notice { display: inline-flex; align-items: center; gap: 6px; margin-right: auto; color: #1f9d55; font-size: 16px; font-weight: 600; }
+.ud-notice .icon { width: 18px; height: 18px; }
+.ud-ghost { padding: 18px 24px; border: 0; border-radius: 6px; background: transparent; color: #2b2b3a; font-size: 19px; font-weight: 600; cursor: pointer; }
+.ud-ghost:hover { background: #f1f0f8; }
+.ud-save { padding: 18px 30px; border: 0; border-radius: 6px; background: #5944eb; color: #fff; font-size: 19px; font-weight: 600; cursor: pointer; transition: background .15s ease; }
+.ud-save:hover:not(:disabled) { background: #4a36d9; }
+.ud-save:disabled { background: #f1f1f5; color: #a6a6b5; cursor: not-allowed; }
+.ud-list { margin-top: 20px; }
+.ud-list .ud-field { margin-top: 16px; grid-template-columns: 90px minmax(0, 1fr); }
+
+@media (max-width: 1100px) { .ud-top { grid-template-columns: 1fr; } .ud-primary { margin-top: 32px; } }
+@media (max-width: 720px) {
+  .ud-card, .ud-usage, .ud-config { padding: 22px; }
+  .ud-field { grid-template-columns: 1fr; gap: 6px; }
+  .ud-grid { grid-template-columns: 1fr; gap: 20px; }
+  .ud-title, .ud-usage-title, .ud-config-title { font-size: 22px; }
+  .ud-cred-head { flex-direction: column-reverse; }
+  .ud-actions { justify-content: stretch; }
+  .ud-actions button { flex: 1; }
+}
+.ud-order-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.ud-order-select { min-width: 0; max-width: 100%; height: 40px; padding: 0 12px; border: 1px solid #d9d9e4; border-radius: 6px; background: #fff; color: #2b2b3a; font-size: 14px; }
+.ud-error { color: #b42318; }
+
+/* Order history */
+.ud-orders { margin-top: 28px; }
+.ud-order-list { display: grid; gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
+.ud-order-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 16px; border: 1px solid #ececf4; border-radius: 10px; }
+.ud-order-main { flex: 1 1 240px; min-width: 0; }
+.ud-order-main strong { display: block; font-size: 15px; }
+.ud-order-main small { display: block; margin-top: 3px; color: #8a8a9c; font-size: 12px; }
+.ud-order-status { padding: 4px 10px; border-radius: 999px; background: #f1f0f7; color: #4b4867; font-size: 12px; font-weight: 700; }
+.ud-order-status.is-active, .ud-order-status.is-paid { background: #e7f6ee; color: #157a43; }
+.ud-order-status.is-pending_payment { background: #fff3dc; color: #8a5200; }
+.ud-order-status.is-failed, .ud-order-status.is-cancelled { background: #fdecea; color: #b42318; }
+.ud-timer { color: #8a5200; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ud-code { padding: 5px 10px; border: 1px dashed #5944eb; border-radius: 8px; background: #f6f5ff; color: #5944eb; font: 700 13px ui-monospace, Menlo, monospace; letter-spacing: .1em; cursor: pointer; }
+.ud-order-total { min-width: 64px; text-align: right; }
+.ud-invoice { min-height: 34px; padding: 0 12px; border: 1px solid #d9d9e4; border-radius: 8px; background: #fff; color: #23233a; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.ud-invoice:hover:not(:disabled) { border-color: #5944eb; color: #5944eb; }
+.ud-invoice.is-off { display: inline-flex; align-items: center; border-style: dashed; color: #9a9ab0; cursor: default; }

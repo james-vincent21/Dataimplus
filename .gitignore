@@ -1,0 +1,16 @@
+node_modules/
+.next/
+dist/
+coverage/
+.moon/cache/
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# API order store
+apps/api/data/
+
+# pnpm cache
+.pnpm-store/
+*.tsbuildinfo
